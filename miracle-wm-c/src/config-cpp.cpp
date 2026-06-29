@@ -242,6 +242,17 @@ std::optional<uint> try_parse_modifier(std::string const& str, ParsingContext& c
     return std::nullopt;
 }
 
+std::optional<uint> try_parse_button(std::string const& str, ParsingContext& context)
+{
+    for (const auto& [fst, snd] : miracle::mir_pointer_button_opts)
+    {
+        if (fst == str)
+            return snd;
+    }
+
+    return std::nullopt;
+}
+
 template <typename T>
 T try_parse_string_to_optional_value_by_key(
     YAML::Node const& root,
@@ -958,6 +969,14 @@ void read_drag_and_drop(YAML::Node const& node, ParsingContext& context)
             return;
 
         drag_and_drop.modifiers = modifiers;
+    }
+
+    if (node["button"])
+    {
+        if (auto const button = try_parse_string_to_optional_value<std::optional<uint>>(node["button"], try_parse_button, context))
+            drag_and_drop.button = button.value();
+        else
+            return;
     }
 
     context.result.config.drag_and_drop = drag_and_drop;
@@ -1685,6 +1704,18 @@ miracle::ConfigSaveResult miracle::save_config(std::string const& path, ConfigDa
                     out << name;
             }
             out << YAML::EndSeq;
+        }
+
+        if (config.drag_and_drop->button != mir_pointer_button_primary)
+        {
+            for (auto const& [name, value] : mir_pointer_button_opts)
+            {
+                if (config.drag_and_drop->button == value)
+                {
+                    out << YAML::Key << "button" << YAML::Value << name;
+                    break;
+                }
+            }
         }
         out << YAML::EndMap;
     }

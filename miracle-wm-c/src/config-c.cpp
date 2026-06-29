@@ -1010,7 +1010,8 @@ extern "C"
         auto data = static_cast<const miracle::ConfigData*>(config->_internal);
         return {
             data->drag_and_drop->enabled,
-            data->drag_and_drop->modifiers
+            data->drag_and_drop->modifiers,
+            data->drag_and_drop->button
         };
     }
 
@@ -1022,6 +1023,7 @@ extern "C"
         auto data = static_cast<miracle::ConfigData*>(config->_internal);
         data->drag_and_drop->enabled = drag_and_drop_config->enabled;
         data->drag_and_drop->modifiers = drag_and_drop_config->modifiers;
+        data->drag_and_drop->button = drag_and_drop_config->button;
     }
 
     miracle_mouse_config_t miracle_config_get_mouse_config(const miracle_config_data_t* config)

@@ -623,7 +623,8 @@ TEST_F(CAPIWrapperTest, DragAndDropConfig)
 {
     miracle_drag_and_drop_config_t dnd_config = {
         true,
-        mir_input_event_modifier_meta | mir_input_event_modifier_shift
+        mir_input_event_modifier_meta | mir_input_event_modifier_shift,
+        mir_pointer_button_secondary
     };
     miracle_config_set_drag_and_drop(
         &wrapper->config,
@@ -633,6 +634,7 @@ TEST_F(CAPIWrapperTest, DragAndDropConfig)
     EXPECT_TRUE(dnd.enabled);
     EXPECT_EQ(dnd.modifiers,
         mir_input_event_modifier_meta | mir_input_event_modifier_shift);
+    EXPECT_EQ(dnd.button, mir_pointer_button_secondary);
 }
 
 TEST_F(CAPIWrapperTest, MouseConfig)

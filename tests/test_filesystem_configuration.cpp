@@ -489,6 +489,7 @@ TEST_F(FilesystemConfigurationTest, DragAndDropAllValues)
     YAML::Node drag_and_drop;
     drag_and_drop["enabled"] = true;
     drag_and_drop["modifiers"].push_back("alt");
+    drag_and_drop["button"] = "secondary";
 
     YAML::Node node;
     node["drag_and_drop"] = drag_and_drop;
@@ -497,6 +498,46 @@ TEST_F(FilesystemConfigurationTest, DragAndDropAllValues)
     FilesystemConfiguration config(registrar, path, true);
     EXPECT_EQ(config.drag_and_drop().enabled, true);
     EXPECT_EQ(config.drag_and_drop().modifiers, mir_input_event_modifier_alt);
+    EXPECT_EQ(config.drag_and_drop().button, mir_pointer_button_secondary);
+}
+
+TEST_F(FilesystemConfigurationTest, DragAndDropMissingButton)
+{
+    YAML::Node drag_and_drop;
+    drag_and_drop["enabled"] = true;
+
+    YAML::Node node;
+    node["drag_and_drop"] = drag_and_drop;
+    write_yaml_node(node);
+
+    FilesystemConfiguration config(registrar, path, true);
+    EXPECT_EQ(config.drag_and_drop().button, mir_pointer_button_primary);
+}
+
+TEST_F(FilesystemConfigurationTest, DragAndDropButtonAlias)
+{
+    YAML::Node drag_and_drop;
+    drag_and_drop["button"] = "middle";
+
+    YAML::Node node;
+    node["drag_and_drop"] = drag_and_drop;
+    write_yaml_node(node);
+
+    FilesystemConfiguration config(registrar, path, true);
+    EXPECT_EQ(config.drag_and_drop().button, mir_pointer_button_tertiary);
+}
+
+TEST_F(FilesystemConfigurationTest, DragAndDropInvalidButtonFallsBackToDefault)
+{
+    YAML::Node drag_and_drop;
+    drag_and_drop["button"] = "not_a_button";
+
+    YAML::Node node;
+    node["drag_and_drop"] = drag_and_drop;
+    write_yaml_node(node);
+
+    FilesystemConfiguration config(registrar, path, true);
+    EXPECT_EQ(config.drag_and_drop().button, mir_pointer_button_primary);
 }
 
 TEST_F(FilesystemConfigurationTest, DragAndDropMissingEnabled)

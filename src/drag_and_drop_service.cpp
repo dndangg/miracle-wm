@@ -51,7 +51,7 @@ bool DragAndDropService::handle_pointer_event(CompositorState& state, float x, f
 
     if (state.mode() == WindowManagerMode::dragging)
     {
-        if (action == mir_pointer_action_button_up && (config->get_primary_button() & buttons) == 0)
+        if (action == mir_pointer_action_button_up && (config->drag_and_drop().button & buttons) == 0)
         {
             command_controller->set_mode(WindowManagerMode::normal);
             if (window_container)
@@ -104,7 +104,7 @@ bool DragAndDropService::handle_pointer_event(CompositorState& state, float x, f
     }
     else if (action == mir_pointer_action_button_down)
     {
-        if ((config->get_primary_button() & buttons) == 0)
+        if ((config->drag_and_drop().button & buttons) == 0)
             return false;
 
         uint command_modifiers = config->process_modifier(config->drag_and_drop().modifiers);

@@ -971,6 +971,9 @@ extern "C"
 
         /// The modifiers that must be held for drag and drop to work.
         uint modifiers;
+
+        /// The pointer button that initiates and terminates a drag.
+        uint button;
     } miracle_drag_and_drop_config_t;
 
     /// Retrieve the drag and drop config.

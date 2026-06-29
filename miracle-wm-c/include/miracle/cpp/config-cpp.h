@@ -19,6 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define MIRACLE_WM_CONFIG_H
 
 #include "animation_definition.h"
+#include "buttons.h"
 #include "cursor_focus_mode.h"
 #include "default_key_command.h"
 #include "export.h"
@@ -88,6 +89,7 @@ struct MIRACLE_WM_CONFIG_API DragAndDropConfiguration
 {
     bool enabled = true;
     uint modifiers = miracle_input_event_modifier_default | mir_input_event_modifier_shift;
+    uint button = mir_pointer_button_primary;
 };
 
 struct MIRACLE_WM_CONFIG_API KeymapConfiguration
